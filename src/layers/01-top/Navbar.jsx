@@ -46,9 +46,9 @@ export default function Navbar({ initials, theme, onToggleTheme }) {
   const links = [
     { label: 'Projects', href: '#work' },
     { label: 'Skills', href: '#skills' },
-    { label: 'About', href: '#about' },
     { label: 'Experience', href: '#experience' },
     { label: 'Education', href: '#education' },
+    { label: 'About', href: '#about' },
     { label: 'Contact', href: '#contact' },
   ];
 
