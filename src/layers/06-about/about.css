@@ -1,0 +1,31 @@
+/* Layer 06: about. Uses --hx-* from top.css */
+.about-section { padding-block: clamp(56px, 9vh, 104px); scroll-margin-top: 72px }
+.ab-heading { margin-bottom: 32px; text-align: center }
+.ab-heading h2 { margin: 6px 0 0; color: var(--pf-text); font: 600 clamp(2.4rem, 5vw, 3.8rem)/1.1 var(--hx-display); letter-spacing: -.03em }
+.ab-heading h2 span { color: var(--hx-a) }
+
+.ab-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 18px; max-width: 1080px; margin-inline: auto }
+.ab-card { --tone: var(--hx-a); position: relative; overflow: hidden; padding: clamp(22px, 3.2vw, 38px); border: 1px solid var(--hx-line); border-radius: 24px; background: linear-gradient(150deg, color-mix(in srgb, var(--tone) 13%, var(--pf-bg)), var(--pf-bg) 68%); color: var(--pf-text); transition: border-color .3s, box-shadow .3s }
+.ab-card:hover { border-color: color-mix(in srgb, var(--tone) 70%, transparent); box-shadow: 0 24px 48px -32px var(--tone) }
+.ab-card p, .ab-card h3 { margin: 0 }
+.ab-card p { color: var(--pf-muted); font: 400 1.02rem/1.8 var(--font-body) }
+.ab-card h3 { margin-bottom: 14px; color: var(--pf-text); font: 600 1.5rem/1.25 var(--hx-display) }
+.ab-card strong { color: var(--pf-text) }
+
+.ab-story { grid-row: span 2; display: flex; flex-direction: column; justify-content: center; gap: 22px }
+.ab-story::before { content: "“"; position: absolute; top: -18px; right: 24px; color: color-mix(in srgb, var(--hx-a) 22%, transparent); font: 700 11rem/1 Georgia, serif }
+.ab-story .ab-lead { position: relative; color: var(--pf-text); font: 500 clamp(1.4rem, 2.4vw, 1.95rem)/1.5 var(--hx-display) }
+.ab-lead mark { padding: 0 2px; background: linear-gradient(transparent 62%, color-mix(in srgb, var(--hx-a) 38%, transparent) 62%); color: inherit }
+.ab-principles { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 0; padding: 0; list-style: none }
+.ab-principles li { padding: 8px 16px; border: 1px solid color-mix(in srgb, var(--hx-a) 45%, transparent); border-radius: 99px; font: 500 .82rem var(--hx-mono) }
+
+.ab-craft { --tone: var(--hx-b) }
+.ab-life { --tone: #8c7ba6 }
+.ab-life ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; list-style: none }
+.ab-life li { display: grid; justify-items: center; align-content: start; gap: 8px; padding: 14px 8px; border: 1px solid var(--hx-line); border-radius: 14px; background: color-mix(in srgb, var(--pf-bg) 75%, transparent); font-size: .8rem; line-height: 1.35; text-align: center; transition: translate .25s, border-color .25s }
+.ab-life li:hover { translate: 0 -4px; border-color: var(--tone) }
+.ab-life svg { width: 28px; height: 28px; fill: none; stroke: color-mix(in srgb, var(--tone) 75%, var(--pf-text)); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: rotate .3s }
+.ab-life li:hover svg { rotate: -10deg }
+
+@media (max-width: 860px) { .ab-grid { grid-template-columns: minmax(0, 1fr) } .ab-story { grid-row: auto } }
+@media (prefers-reduced-motion: reduce) { .ab-card, .ab-life li, .ab-life svg { transition: none } }

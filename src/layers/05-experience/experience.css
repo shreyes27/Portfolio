@@ -1,0 +1,42 @@
+/* Layer 05: experience and education. Uses --hx-* from top.css */
+.experience-section { padding-block: clamp(56px, 9vh, 104px) }
+.xp-heading { margin-bottom: 44px; text-align: center }
+.xp-heading h2 { margin: 6px 0 0; color: var(--pf-text); font: 600 clamp(2.4rem, 5vw, 3.8rem)/1.1 var(--hx-display); letter-spacing: -.03em }
+
+.xp-timeline { position: relative; max-width: 1060px; margin-inline: auto }
+.xp-timeline ol { display: grid; gap: 44px; margin: 0; padding: 0; list-style: none }
+.xp-line { position: absolute; top: 0; bottom: 0; left: calc(50% - 1.5px); width: 3px; border-radius: 3px; background: var(--hx-line) }
+.xp-line--fill { background: linear-gradient(var(--hx-a), var(--hx-b)); transform-origin: top; box-shadow: 0 0 14px var(--hx-a) }
+
+.xp-item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr); align-items: center }
+.xp-item--left { --tone: var(--hx-a) }
+.xp-item--right { --tone: var(--hx-b) }
+.xp-node { grid-area: 1 / 2; z-index: 1; justify-self: center; display: grid; place-items: center; width: 58px; height: 58px; border: 2px solid var(--tone); border-radius: 18px; background: var(--pf-bg); color: var(--tone); box-shadow: 0 0 0 7px color-mix(in srgb, var(--tone) 16%, transparent) }
+.xp-node svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+
+.xp-card { --x: 50%; --y: 0px; grid-area: 1 / 1; position: relative; isolation: isolate; overflow: hidden; padding: clamp(22px, 3vw, 34px); border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent); border-radius: 24px; background: linear-gradient(150deg, color-mix(in srgb, var(--tone) 15%, var(--pf-bg)), var(--pf-bg) 70%); color: var(--pf-text); scroll-margin-top: 90px; transition: border-color .3s, box-shadow .3s }
+.xp-item--right .xp-card { grid-column: 3 }
+.xp-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(300px circle at var(--x) var(--y), color-mix(in srgb, var(--tone) 24%, transparent), transparent 70%); opacity: 0; transition: opacity .3s }
+.xp-card:hover { border-color: var(--tone); box-shadow: 0 24px 48px -30px var(--tone) }
+.xp-card:hover::before { opacity: 1 }
+.xp-card p, .xp-card h3 { margin: 0 }
+.xp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--pf-muted); font: 500 .78rem var(--hx-mono) }
+.xp-meta b { padding: 5px 11px; border-radius: 99px; background: color-mix(in srgb, var(--tone) 22%, transparent); color: var(--pf-text); font-weight: 600; text-transform: uppercase; letter-spacing: .08em }
+.xp-card h3 { margin-top: 18px; color: var(--pf-text); font: 600 clamp(1.4rem, 2.4vw, 1.9rem)/1.2 var(--hx-display); letter-spacing: -.02em }
+.xp-card .xp-focus { margin-top: 8px; color: color-mix(in srgb, var(--tone) 65%, var(--pf-text)); font: 500 1.05rem var(--hx-display) }
+.xp-card .xp-org { margin-top: 6px; color: var(--pf-muted); font-size: 1rem }
+.xp-card ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none }
+.xp-card li { padding: 7px 12px; border: 1px solid var(--hx-line); border-radius: 10px; background: color-mix(in srgb, var(--pf-bg) 75%, transparent); font-size: .85rem }
+
+.xp-year { grid-area: 1 / 3; margin: 0; padding-left: 12px; color: color-mix(in srgb, color-mix(in srgb, var(--pf-text) 65%, var(--tone)) 18%, transparent); font: 700 clamp(4rem, 10vw, 8rem)/1 var(--hx-display); letter-spacing: -.05em }
+.xp-item--right .xp-year { grid-column: 1; justify-self: end; padding: 0 12px 0 0 }
+
+@media (max-width: 760px) {
+  .xp-line { left: 22px }
+  .xp-item { grid-template-columns: 46px minmax(0, 1fr); gap: 14px; align-items: start }
+  .xp-node { grid-area: 1 / 1; width: 42px; height: 42px; margin-top: 20px; border-radius: 13px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 16%, transparent) }
+  .xp-node svg { width: 20px; height: 20px }
+  .xp-card, .xp-item--right .xp-card { grid-area: 1 / 2 }
+  .xp-year { display: none }
+}
+@media (prefers-reduced-motion: reduce) { .xp-card, .xp-card::before { transition: none } }

@@ -1,0 +1,32 @@
+/* Layer 03: practical work. Uses --hx-* colors from top.css */
+.more-projects-section { padding-block: clamp(56px, 9vh, 104px); scroll-margin-top: 72px }
+.pw-heading { margin-bottom: 32px; text-align: center }
+.pw-heading h2 { margin: 6px 0 0; color: var(--pf-text); font: 600 clamp(2.4rem, 5vw, 3.8rem)/1.1 var(--hx-display); letter-spacing: -.03em }
+
+.pw-card { display: grid; gap: 32px; padding: clamp(20px, 4vw, 48px); border: 1px solid var(--hx-line); border-radius: 28px; background: linear-gradient(150deg, color-mix(in srgb, var(--hx-a) 10%, var(--pf-bg)), var(--pf-bg) 55%, color-mix(in srgb, var(--hx-b) 10%, var(--pf-bg))) }
+.pw-intro { max-width: 680px; margin-inline: auto; text-align: center }
+.pw-intro h3, .pw-intro p { margin: 0 }
+.pw-label { color: var(--hx-a); font: 500 .8rem var(--hx-mono); text-transform: uppercase; letter-spacing: .12em }
+.pw-intro h3 { margin-top: 8px; color: var(--pf-text); font: 600 clamp(1.8rem, 3.4vw, 2.6rem)/1.15 var(--hx-display) }
+.pw-intro .pw-summary { margin-top: 12px; color: var(--pf-muted); font: 400 1.1rem/1.65 var(--font-body) }
+
+.pw-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; list-style: none }
+.pw-step { position: relative; padding: 26px 22px; border: 1px solid var(--hx-line); border-radius: 18px; background: color-mix(in srgb, var(--pf-bg) 80%, transparent); transition: border-color .3s, box-shadow .3s }
+.pw-step:hover { border-color: var(--hx-a); box-shadow: 0 18px 36px -24px var(--hx-a) }
+.pw-step:not(:last-child)::after { content: ""; position: absolute; top: 54px; left: 100%; width: 29px; height: 2px; background: linear-gradient(90deg, var(--hx-a) 50%, transparent 50%) 0 0 / 8px 100%; animation: pw-flow .8s linear infinite }
+.pw-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--hx-soft); color: var(--hx-a); transition: background-color .3s, color .3s, rotate .3s }
+.pw-icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+.pw-step:hover .pw-icon { background: var(--hx-a); color: var(--pf-bg); rotate: -6deg }
+.pw-number { position: absolute; top: 18px; right: 20px; color: color-mix(in srgb, var(--pf-text) 14%, transparent); font: 700 2.6rem/1 var(--hx-display) }
+.pw-step h4 { margin: 20px 0 8px; color: var(--pf-text); font: 600 1.2rem/1.3 var(--hx-display) }
+.pw-step p { margin: 0; color: var(--pf-muted); font-size: .98rem; line-height: 1.6 }
+@keyframes pw-flow { to { background-position: 8px 0 } }
+
+@media (max-width: 760px) {
+  .pw-steps { grid-template-columns: minmax(0, 1fr) }
+  .pw-step:not(:last-child)::after { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pw-step::after { animation: none !important }
+  .pw-step, .pw-icon { transition: none }
+}
