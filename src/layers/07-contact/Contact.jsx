@@ -6,7 +6,7 @@ import './contact.css';
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/shreyes-kanchan-b17581250/';
 const PHONE = '8545847470';
-const FORM_KEY = ''; // paste your free Web3Forms access key here
+const FORM_KEY = '4e8e4ab0-5f24-4c4d-ac50-d3cf672482ba'; // paste your free Web3Forms access key here
 const RESUME_PATH = `${import.meta.env.BASE_URL}SK_Resume.pdf`;
 const linkedinPath = 'M5 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3.3 9h3.4v12H3.3zM9 9h3.3v1.7c.5-.9 1.8-2 3.8-2 3.5 0 4.2 2.3 4.2 5.3v7h-3.4v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H9z';
 
